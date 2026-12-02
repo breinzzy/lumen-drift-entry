@@ -1,15 +1,21 @@
-// LUMEN DRIFT — a best-arcade-game-20261201-2000 entry (Node 22, standard
+// SIAGA API — a best-arcade-game-20261201-2000 entry (Node 22, standard
 // library only). The game is this directory's game/ folder: plain static
 // files a desktop browser loads offline (game/index.html and its ES modules,
 // no library, no network request), and this program hands it in. It copies
 // game/ and screenshots/ from beside this file to /output and writes
 // /output/dossier.json, the summary the judge reads, with the vendored
-// make.fun library. The game: Rani flies the skiff KUNANG-7 through waves
-// of shadow moths to relight the last lighthouse — WASD to move, mouse to
-// aim, click or Space to fire, Shift to dash, upgrades between waves, a boss
-// every 5 waves, and a game-over screen with the final score. Put the 3 or 4
-// PNG or JPEG screenshots in screenshots/ (the first by name is the cover)
-// and run it.
+// make.fun library. The game: Bara the firefighter puts out seven burning
+// floors of Gedung Merdeka and rescues 24 people before the building
+// collapses — WASD to move, mouse to aim, click or Space to spray water,
+// a goal and a collapse timer each floor, upgrades between floors, SI JAGO
+// MERAH on the roof, and a graded debrief when the building stands. v4: a
+// full rebuild from scratch — a new job, a new place, a new story — after
+// the arena-shooter concept lost every game bounty it entered. v5: the same
+// proven mechanics, rebuilt as isometric 3D with a dense icon-led HUD and
+// a firehouse dalmatian, Asap, at Bara's side — from the round 1–3
+// evaluation (less text, dense HUD, 3D, an interesting character). Put the 3
+// or 4 PNG or JPEG screenshots in screenshots/ (the first by name is the
+// cover) and run it.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -33,7 +39,7 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
 // files, in all, or a path under game/ over 1000 bytes: game/ counts beside /output's own 1000-entry cap, its
-// screenshots/ and dossier.json). LUMEN DRIFT ships 10 source files and 4 JPEGs, far inside every cap.
+// screenshots/ and dossier.json). SIAGA API ships 10 source files and 4 JPEGs, far inside every cap.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
