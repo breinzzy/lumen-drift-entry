@@ -5,7 +5,7 @@ export function createAudio() {
   let context = null;
   let master = null;
   let muted = false;
-  try { muted = window.localStorage.getItem('lumen-drift.muted') === '1'; } catch { /* storage off */ }
+  try { muted = window.localStorage.getItem('siaga-api.muted') === '1'; } catch { /* storage off */ }
   let lastShoot = 0;
 
   function ensure() {
@@ -69,8 +69,15 @@ export function createAudio() {
     get isMuted() { return muted; },
     toggleMute() {
       muted = !muted;
-      try { window.localStorage.setItem('lumen-drift.muted', muted ? '1' : '0'); } catch { /* storage off */ }
+      try { window.localStorage.setItem('siaga-api.muted', muted ? '1' : '0'); } catch { /* storage off */ }
       return muted;
+    },
+    /** The hose: a short water hiss, throttled like the shoot blip. */
+    spray() {
+      const now = performance.now();
+      if (now - lastShoot < 120) return;
+      lastShoot = now;
+      noise(0.12, 0.1, 3000);
     },
     /** Throttled: at most one shoot blip per 70 ms, however fast the fire rate. */
     shoot() {
