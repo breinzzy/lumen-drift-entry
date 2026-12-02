@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LUMEN DRIFT — Rani, Penjaga Mercusuar Terakhir</title>
+<title>SIAGA API — Bara, Pemadam Kebakaran Gedung Merdeka</title>
+<meta name="description" content="SIAGA API: 7 floors of Gedung Merdeka are burning. Bara the firefighter must put out every fire and rescue 24 people before the building collapses. Water is your life — spray the spreading fires, save the people, refill at the red hydrants.">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #070312; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0806; }
   #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
   /* Read aloud, never shown: the status line screen readers announce. */
   #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 <body>
-<canvas id="game" aria-label="LUMEN DRIFT: Rani flies the skiff KUNANG-7. Move with WASD, aim with the mouse, shoot with click or Space, dash with Shift."></canvas>
+<canvas id="game" aria-label="SIAGA API: Bara the firefighter and Asap the dalmatian put out 7 burning floors of Gedung Merdeka in isometric 3D and rescue 24 people before the building collapses. Move with WASD, aim with the mouse, spray water with click or Space. Water is your life — refill at the red hydrants."></canvas>
 <p id="status" role="status" aria-live="polite"></p>
 <script type="module" src="./src/main.js"></script>
 </body>
